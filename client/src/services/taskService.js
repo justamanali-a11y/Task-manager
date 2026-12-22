@@ -1,5 +1,4 @@
-
-const API_URL = "http://localhost:3000/api/tasks";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api/tasks";
 
 // Get all tasks
 export const getTasks = async () => {
