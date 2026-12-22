@@ -6,33 +6,25 @@ dotenv.config();
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT || 3306),
+  port: Number(process.env.DB_PORT || 4000),
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "task_manager",
+  database: process.env.DB_NAME || "test",
 
-  // Enable TLS for cloud database
-  ssl:
-    process.env.DB_SSL === "true"
-      ? {
-          minVersion: "TLSv1.2",
-        }
-      : undefined,
+  // Required for TiDB Cloud TLS connection
+  ssl: {
+    minVersion: "TLSv1.2"
+  },
 
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0,
+  queueLimit: 0
 });
 
 export async function testConnection() {
   const connection = await pool.getConnection();
-
-  try {
-    await connection.ping();
-    console.log("Database connected successfully.");
-  } finally {
-    connection.release();
-  }
+  console.log("Database connected successfully.");
+  connection.release();
 }
 
 export default pool;
